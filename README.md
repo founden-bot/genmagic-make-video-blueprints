@@ -1,0 +1,37 @@
+# GenMagic Make.com Video Blueprints
+
+4 ready-to-import **Make.com** (`.json`) video automation blueprints built on the official public **GenMagic** app (`app#genmagic:createVideo` and `app#genmagic:getVideo`).
+
+## Blueprints Included
+
+1. `blueprints/01-shopify-product-to-video-ad.json` - Watch new Shopify products -> render 9:16 product video with `google/veo-3.1-lite` + native audio -> upload MP4 to Google Drive.
+2. `blueprints/02-airtable-queue-to-seedance-video.json` - Watch Airtable prompts -> render with `bytedance/seedance-2.0-fast` -> write finished MP4 URL back to Airtable.
+3. `blueprints/03-notion-calendar-to-vertical-reels.json` - Watch Notion content calendar -> render 9:16 Reels with `x-ai/grok-imagine-video-1.5-lite` -> update Notion item.
+4. `blueprints/04-webhook-ondemand-video-renderer.json` - Accept any HTTP POST prompt -> render video -> return JSON with `url` and `status`.
+
+## How to Import into Make
+
+1. Create a new Scenario in Make -> click `...` (More) at the bottom toolbar -> **Import Blueprint**.
+2. Upload any `.json` file from `blueprints/`.
+3. Connect your **GenMagic** API key from [genmagic.co/get-api-key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints) ($0.50 starter credit, pay-as-you-go from $5).
+4. Run once to test, then turn scheduling on.
+
+## Supported Video Models
+
+| Model ID | Best For | Resolutions | Durations | Native Audio | Starting Price |
+|---|---|---|---|---|---|
+| `google/veo-3.1-lite` | Fast high-volume clips, first+last frame | 720p, 1080p | 4s, 6s, 8s | Yes | $0.045/sec (720p) |
+| `google/veo-3.1-fast` | Crisp 1080p/4K commercial shots | 720p, 1080p, 4K | 4s, 6s, 8s | Yes | $0.12/sec (720p) |
+| `x-ai/grok-imagine-video-1.5-lite` | Ultra-low-cost batch shorts & drafts | 480p, 720p, 1080p | 1s-15s | Yes | $0.03/sec (480p) |
+| `alibaba/happywan` | Consistent characters & up to 45s clips | 480p, 720p, 1080p | 2s-45s | Yes | $0.075/sec (480p) |
+| `bytedance/seedance-2.0-fast` | Dynamic motion & product ads | 480p, 720p | 4s-15s | Yes | $0.081/sec (480p) |
+| `bytedance/seedance-2.5-flash` | Multi-reference consistent characters | 480p, 720p | 4s-30s | Yes | $0.101/sec (480p) |
+| `black-forest-labs/flux-3-1-video` | High-detail 1080p-4K product visuals | 720p, 1080p, 2K, 4K | 5s-20s | Yes | $0.09/sec (720p) |
+| `runway/gen-4.5` | Cinematic camera control | 720p | 2s-10s | No | $0.18/sec (720p) |
+| `minimax/hailuo-2.3` | Stylized character motion | 1080p | 6s, 10s | No | $0.123/sec (1080p) |
+
+
+## Agencies & Affiliate Partners
+
+- Bulk agency credit packs ($100-$1,000, non-expiring, VAT/tax-ID invoices): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)
+- Earn **15% cash** on a referred customer's first 30 days of payments + **10% credit** for months 2-12: [genmagic.co/affiliates](https://genmagic.co/affiliates?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)
