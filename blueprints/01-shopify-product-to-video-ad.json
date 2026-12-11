@@ -1,0 +1,120 @@
+{
+  "name": "Shopify New Product -> AI Video Ad (Veo 3.1 Lite) -> Google Drive",
+  "flow": [
+    {
+      "id": 1,
+      "module": "shopify:WatchProducts",
+      "version": 2,
+      "parameters": {
+        "limit": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "app#genmagic:createVideo",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "prompt": "Smooth commercial studio turntable showcase of {{1.title}}, crisp lighting, subtle product motion",
+        "model": "google/veo-3.1-lite",
+        "image": "{{1.image.src}}",
+        "duration": 6,
+        "resolution": "720p",
+        "aspect_ratio": "9:16",
+        "generate_audio": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:FunctionSleep",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "duration": 90
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "app#genmagic:getVideo",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "id": "{{2.id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "http:ActionGetFile",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "{{4.url}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "google-drive:uploadAFile",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "name": "{{1.handle}}-video-ad.mp4",
+        "data": "{{5.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
