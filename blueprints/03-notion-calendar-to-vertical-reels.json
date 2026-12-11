@@ -1,0 +1,106 @@
+{
+  "name": "Notion Content Calendar -> Vertical 9:16 Video (Grok Imagine 1.5 Lite)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "notion:watchDatabaseItems",
+      "version": 1,
+      "parameters": {
+        "limit": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "app#genmagic:createVideo",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "prompt": "{{1.properties_value.Prompt}}",
+        "model": "x-ai/grok-imagine-video-1.5-lite",
+        "duration": 6,
+        "resolution": "720p",
+        "aspect_ratio": "9:16",
+        "generate_audio": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:FunctionSleep",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "duration": 90
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "app#genmagic:getVideo",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "id": "{{2.id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "notion:updateDatabaseItem",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "databaseItemId": "{{1.id}}",
+        "fields": {
+          "Video URL": "{{4.url}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
