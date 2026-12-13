@@ -1,0 +1,99 @@
+{
+  "name": "Airtable SKU Relight & 5s Product Spin Video (GenMagic)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {}
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "note": "Requires GENMAGIC_API_KEY from https://genmagic.co/get-api-key?utm_source=github&utm_medium=workflow-template&utm_campaign=05-airtable-ecommerce-product-relight-video"
+      },
+      "mapper": {
+        "url": "https://genmagic.co/api/v1/videos",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{GENMAGIC_API_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "name": "X-GenMagic-Client",
+            "value": "make-blueprint/05-airtable-ecommerce-product-relight-video"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"model\":\"google/veo-3.1-lite\",\"prompt\":\"360-degree studio product spin on clean matte stone pedestal, commercial lighting\",\"aspect_ratio\":\"9:16\",\"duration\":5,\"sound\":true}"
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:FunctionSleep",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "mapper": {
+        "duration": 25
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      },
+      "mapper": {
+        "url": "https://genmagic.co/api/v1/videos/{{2.data.id}}",
+        "method": "get",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{GENMAGIC_API_KEY}}"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true
+    },
+    "genmagic": {
+      "api_key_url": "https://genmagic.co/get-api-key?utm_source=github&utm_medium=workflow-template&utm_campaign=05-airtable-ecommerce-product-relight-video",
+      "docs": "https://genmagic.co/developers?utm_source=github&utm_medium=workflow-template&utm_campaign=05-airtable-ecommerce-product-relight-video",
+      "failed_render_billing": "$0"
+    }
+  }
+}
