@@ -34,6 +34,7 @@
 ## Agencies & Affiliate Partners
 
 - Bulk agency credit packs ($100-$1,000, non-expiring, VAT/tax-ID invoices): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)
+- **Monthly API Plans (+12% free credit every month + 12% Auto Top-Up bonus):** Pro (- Bulk agency credit packs ($100-$1,000, non-expiring, VAT/tax-ID invoices): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)8/mo -> $20 credit), Studio ($49/mo -> $55 credit), and Team & Agency (- Bulk agency credit packs ($100-$1,000, non-expiring, VAT/tax-ID invoices): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)49/mo -> - Bulk agency credit packs ($100-$1,000, non-expiring, VAT/tax-ID invoices): [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)67 credit) with 60-day rollover, up to 25 free team seats, and 1-click cancel: [genmagic.co/pricing#plans](https://genmagic.co/pricing#plans?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)
 - Earn **15% cash** on a referred customer's first 30 days of payments + **10% credit** for months 2-12: [genmagic.co/affiliates](https://genmagic.co/affiliates?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)
 ## Official SDKs, CLI & MCP (`genmagic@0.2.0`)
 
