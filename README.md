@@ -1,6 +1,6 @@
 # GenMagic Make.com Video & Batch Blueprints
 
-6 ready-to-import **Make.com** (`.json`) video and batch automation blueprints built on the official public **GenMagic** app (`app#genmagic:makeApiCall` for `/v1/batches`, `app#genmagic:createVideo`, `app#genmagic:getVideo`).
+6 ready-to-import **Make.com** (`.json`) video and batch automation blueprints built on the official public **GenMagic** app (`app#genmagic:makeApiCall` for `/v1/batches`, `app#genmagic:createVideo`, `app#genmagic:getVideo`) supporting Muse Video 2 (#1 LMArena, 1612 Elo), Veo 3.1 Lite, Wan 3.0, HappyWan, and Seedance 2.6/2.5 from one pay-as-you-go balance ($5 min, never expires).
 
 ## Blueprints Included
 
