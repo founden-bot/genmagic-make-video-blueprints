@@ -1,0 +1,136 @@
+{
+  "name": "GenMagic Google Sheets Batch UGC Video Ads (Dry-Run Estimate + Hard Spend Cap)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:filterRows",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "filter": [
+          [
+            "status",
+            "ready"
+          ]
+        ],
+        "limit": 12
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicAggregator",
+      "version": 1,
+      "parameters": {
+        "feeder": 1
+      },
+      "mapper": {
+        "custom_id": "{{1.sku}}",
+        "prompt": "{{1.video_prompt}}",
+        "image": "{{1.product_photo_url}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "app#genmagic:createBatch",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "type": "video",
+        "model": "alibaba/wan-3.0",
+        "aspect_ratio": "9:16",
+        "duration": 5,
+        "resolution": "480p",
+        "generate_audio": true,
+        "estimate_only": true,
+        "name": "Sheets UGC batch dry-run quote",
+        "items": "{{2.array}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "app#genmagic:createBatch",
+      "version": 1,
+      "parameters": {},
+      "filter": {
+        "name": "Quote within $5 spend cap",
+        "conditions": [
+          [
+            {
+              "a": "{{3.estimated_total_cents}}",
+              "b": "500",
+              "o": "number:lte"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "type": "video",
+        "model": "alibaba/wan-3.0",
+        "aspect_ratio": "9:16",
+        "duration": 5,
+        "resolution": "480p",
+        "generate_audio": true,
+        "estimate_only": false,
+        "max_total_cents": 500,
+        "name": "Sheets UGC batch live run",
+        "items": "{{2.array}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "app#genmagic:getBatch",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "id": "{{4.id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
