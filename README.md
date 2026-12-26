@@ -41,6 +41,6 @@ Failed renders are retried automatically and billed **$0**.
 
 ## Other Automation Ecosystems
 
-- **Zapier (v1.0.6, 1-step Generate Video + Start Batch):** [genmagic.co/zapier](https://genmagic.co/zapier?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints) | [genmagic-zapier-video-workflows](https://github.com/founden-bot/genmagic-zapier-video-workflows)
+- **Zapier (v1.0.6, 1-step Generate Video + Start Batch):** [genmagic.co/zapier](https://genmagic.co/zapier?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints) | [genmagic-zapier-video-workflows](https://github.com/founden-bot/genmagic-make-video-blueprints/blob/main/zapier/README.md)
 - **n8n Verified Node (v0.2.0 Batch resource):** [genmagic.co/n8n](https://genmagic.co/n8n?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints) | [genmagic-n8n-video-workflows](https://github.com/founden-bot/genmagic-n8n-video-workflows)
 - **Batch Video & Image REST API + Python/JS SDKs (`genmagic` 0.5.x):** [genmagic.co/batch-video-api](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=repo&utm_campaign=make-video-blueprints)
