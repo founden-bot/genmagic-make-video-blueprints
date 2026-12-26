@@ -100,3 +100,7 @@ claude mcp add genmagic -e GENMAGIC_API_KEY=gm_live_YOUR_KEY -- npx -y genmagic-
 - **Zero-code bulk video & image uploader:** [genmagic.co/bulk-ai-video-generator](https://genmagic.co/bulk-ai-video-generator?utm_source=github&utm_medium=repo&utm_campaign=batch-api)
 - **Zero-signup commercial showcase templates & ROI estimator:** [genmagic.co/commercial-templates](https://genmagic.co/commercial-templates?utm_source=github&utm_medium=repo&utm_campaign=batch-api)
 - **Live video API per-second pricing (Seedance 2.6, Kling 4.5, Veo 3.1, Wan 3.0, Muse Video 2):** [genmagic.co/video-api-pricing](https://genmagic.co/video-api-pricing?utm_source=github&utm_medium=repo&utm_campaign=batch-api)
+
+### New: Make Batch Video & Image Blueprint (`createBatch` + `getBatch`)
+
+- Import [`blueprints/05-batch-product-reels-with-spend-cap.json`](./blueprints/05-batch-product-reels-with-spend-cap.json) to run price-first batch generation using the live **`Create a batch`** (`estimate_only: true` dry-run + `max_total_cents` hard spend cap) and **`Get a batch`** modules in the official Make GenMagic app (1-12 items on pay-as-you-go, up to 100 items on monthly plans).
