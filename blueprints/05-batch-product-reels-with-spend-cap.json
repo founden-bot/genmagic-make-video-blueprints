@@ -3,27 +3,12 @@
   "flow": [
     {
       "id": 1,
-      "module": "genmagic:createBatch",
+      "module": "gateway:CustomWebHook",
       "version": 1,
-      "parameters": {},
-      "mapper": {
-        "type": "video",
-        "model": "bytedance/seedance-2.6-flash",
-        "aspect_ratio": "9:16",
-        "duration": 5,
-        "resolution": "720p",
-        "estimate_only": true,
-        "max_total_cents": 250,
-        "name": "Weekly product reels dry run",
-        "items": [
-          {
-            "prompt": "Close-up studio hero shot of matte ceramic pour-over kettle pouring steamy espresso, warm morning light"
-          },
-          {
-            "prompt": "Smooth slow pan across linen gift box opening to reveal minimalist titanium watch on volcanic stone"
-          }
-        ]
+      "parameters": {
+        "maxResults": 1
       },
+      "mapper": {},
       "metadata": {
         "designer": {
           "x": 0,
@@ -33,38 +18,19 @@
     },
     {
       "id": 2,
-      "module": "genmagic:createBatch",
+      "module": "app#genmagic:makeApiCall",
       "version": 1,
       "parameters": {},
       "mapper": {
-        "type": "video",
-        "model": "bytedance/seedance-2.6-flash",
-        "aspect_ratio": "9:16",
-        "duration": 5,
-        "resolution": "720p",
-        "estimate_only": false,
-        "max_total_cents": 250,
-        "name": "Weekly product reels batch",
-        "items": [
+        "url": "/v1/batches",
+        "method": "POST",
+        "headers": [
           {
-            "prompt": "Close-up studio hero shot of matte ceramic pour-over kettle pouring steamy espresso, warm morning light"
-          },
-          {
-            "prompt": "Smooth slow pan across linen gift box opening to reveal minimalist titanium watch on volcanic stone"
+            "key": "Content-Type",
+            "value": "application/json"
           }
-        ]
-      },
-      "filter": {
-        "name": "Covered by balance",
-        "conditions": [
-          [
-            {
-              "a": "{{1.covered}}",
-              "o": "boolean:equal",
-              "b": true
-            }
-          ]
-        ]
+        ],
+        "body": "{\"type\":\"video\",\"model\":\"alibaba/wan-3.0\",\"aspect_ratio\":\"9:16\",\"duration\":5,\"resolution\":\"480p\",\"generate_audio\":true,\"estimate_only\":true,\"items\":{{1.items}}}"
       },
       "metadata": {
         "designer": {
@@ -75,11 +41,36 @@
     },
     {
       "id": 3,
-      "module": "util:FunctionSleep",
+      "module": "app#genmagic:makeApiCall",
       "version": 1,
       "parameters": {},
+      "filter": {
+        "name": "Quote within $5 spend cap and covered by balance",
+        "conditions": [
+          [
+            {
+              "a": "{{2.body.estimated_total_cents}}",
+              "b": "500",
+              "o": "number:lte"
+            },
+            {
+              "a": "{{2.body.covered}}",
+              "b": "true",
+              "o": "boolean:equal"
+            }
+          ]
+        ]
+      },
       "mapper": {
-        "duration": 180
+        "url": "/v1/batches",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": "{\"type\":\"video\",\"model\":\"alibaba/wan-3.0\",\"aspect_ratio\":\"9:16\",\"duration\":5,\"resolution\":\"480p\",\"generate_audio\":true,\"estimate_only\":false,\"max_total_cents\":500,\"webhook_url\":\"{{1.webhook_url}}\",\"items\":{{1.items}}}"
       },
       "metadata": {
         "designer": {
@@ -90,11 +81,18 @@
     },
     {
       "id": 4,
-      "module": "genmagic:getBatch",
+      "module": "gateway:WebhookRespond",
       "version": 1,
       "parameters": {},
       "mapper": {
-        "id": "{{2.id}}"
+        "status": "200",
+        "body": "{\"batch_id\":\"{{3.body.id}}\",\"status\":\"{{3.body.status}}\",\"estimated_total_cents\":\"{{3.body.estimated_total_cents}}\",\"max_items\":\"{{3.body.max_items}}\"}",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
       },
       "metadata": {
         "designer": {
@@ -110,10 +108,15 @@
       "roundtrips": 1,
       "maxErrors": 3,
       "autoCommit": true,
-      "sequential": false
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
     },
-    "notes": [
-      "Requires a GenMagic API key from https://genmagic.co/get-api-key ($0.50 free starter credit). Up to 12 items per batch on pay-as-you-go, or up to 100 items per batch on any monthly plan (https://genmagic.co/pricing)."
-    ]
+    "designer": {
+      "orphans": []
+    }
   }
 }
