@@ -43,19 +43,11 @@
     },
     {
       "id": 3,
-      "module": "app#genmagic:createBatch",
+      "module": "json:TransformToJSON",
       "version": 1,
       "parameters": {},
       "mapper": {
-        "type": "video",
-        "model": "alibaba/wan-3.0",
-        "aspect_ratio": "9:16",
-        "duration": 5,
-        "resolution": "480p",
-        "generate_audio": true,
-        "estimate_only": true,
-        "name": "Sheets UGC batch dry-run quote",
-        "items": "{{2.array}}"
+        "object": "{{2.array}}"
       },
       "metadata": {
         "designer": {
@@ -66,32 +58,19 @@
     },
     {
       "id": 4,
-      "module": "app#genmagic:createBatch",
+      "module": "app#genmagic:makeApiCall",
       "version": 1,
       "parameters": {},
-      "filter": {
-        "name": "Quote within $5 spend cap",
-        "conditions": [
-          [
-            {
-              "a": "{{3.estimated_total_cents}}",
-              "b": "500",
-              "o": "number:lte"
-            }
-          ]
-        ]
-      },
       "mapper": {
-        "type": "video",
-        "model": "alibaba/wan-3.0",
-        "aspect_ratio": "9:16",
-        "duration": 5,
-        "resolution": "480p",
-        "generate_audio": true,
-        "estimate_only": false,
-        "max_total_cents": 500,
-        "name": "Sheets UGC batch live run",
-        "items": "{{2.array}}"
+        "url": "/v1/batches",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": "{\"type\":\"video\",\"model\":\"alibaba/wan-3.0\",\"aspect_ratio\":\"9:16\",\"duration\":5,\"resolution\":\"480p\",\"generate_audio\":true,\"estimate_only\":true,\"items\":{{3.json}}}"
       },
       "metadata": {
         "designer": {
@@ -102,11 +81,36 @@
     },
     {
       "id": 5,
-      "module": "app#genmagic:getBatch",
+      "module": "app#genmagic:makeApiCall",
       "version": 1,
       "parameters": {},
+      "filter": {
+        "name": "Quote within $5 spend cap and covered by balance",
+        "conditions": [
+          [
+            {
+              "a": "{{4.body.estimated_total_cents}}",
+              "b": "500",
+              "o": "number:lte"
+            },
+            {
+              "a": "{{4.body.covered}}",
+              "b": "true",
+              "o": "boolean:equal"
+            }
+          ]
+        ]
+      },
       "mapper": {
-        "id": "{{4.id}}"
+        "url": "/v1/batches",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": "{\"type\":\"video\",\"model\":\"alibaba/wan-3.0\",\"aspect_ratio\":\"9:16\",\"duration\":5,\"resolution\":\"480p\",\"generate_audio\":true,\"estimate_only\":false,\"max_total_cents\":500,\"items\":{{3.json}}}"
       },
       "metadata": {
         "designer": {
