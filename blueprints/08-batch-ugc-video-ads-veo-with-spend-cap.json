@@ -1,0 +1,122 @@
+{
+  "name": "GenMagic: Batch 9:16 UGC AI video ads (Veo 3.1 Lite) with dry-run quote & spend cap",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "parameters": {
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "app#genmagic:makeApiCall",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "url": "/v1/batches",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": "{\"type\":\"video\",\"model\":\"google/veo-3.1-lite\",\"aspect_ratio\":\"9:16\",\"duration\":4,\"resolution\":\"720p\",\"generate_audio\":true,\"estimate_only\":true,\"items\":{{1.items}}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "app#genmagic:makeApiCall",
+      "version": 1,
+      "parameters": {},
+      "filter": {
+        "name": "Quote within spend cap and balance covered",
+        "conditions": [
+          [
+            {
+              "a": "{{2.body.estimated_total_cents}}",
+              "b": "500",
+              "o": "number:lte"
+            },
+            {
+              "a": "{{2.body.covered}}",
+              "b": "true",
+              "o": "boolean:equal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "/v1/batches",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": "{\"type\":\"video\",\"model\":\"google/veo-3.1-lite\",\"aspect_ratio\":\"9:16\",\"duration\":4,\"resolution\":\"720p\",\"generate_audio\":true,\"estimate_only\":false,\"max_total_cents\":500,\"webhook_url\":\"{{1.webhook_url}}\",\"items\":{{1.items}}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "status": "200",
+        "body": "{\"batch_id\":\"{{3.body.id}}\",\"status\":\"{{3.body.status}}\",\"estimated_total_cents\":\"{{2.body.estimated_total_cents}}\",\"max_items\":\"{{3.body.max_items}}\"}",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
