@@ -1,6 +1,6 @@
 # GenMagic Make.com Video & Batch Blueprints
 
-6 ready-to-import **Make.com** (`.json`) video and batch automation blueprints built on the official public **GenMagic** app (`app#genmagic:createBatch`, `app#genmagic:getBatch`, `app#genmagic:createVideo`, `app#genmagic:getVideo`).
+6 ready-to-import **Make.com** (`.json`) video and batch automation blueprints built on the official public **GenMagic** app (`app#genmagic:makeApiCall` for `/v1/batches`, `app#genmagic:createVideo`, `app#genmagic:getVideo`).
 
 ## Blueprints Included
 
@@ -8,8 +8,8 @@
 2. `blueprints/02-airtable-queue-to-seedance-video.json` - Watch Airtable prompts -> render with `bytedance/seedance-2.5-flash` -> write finished MP4 URL back to Airtable.
 3. `blueprints/03-notion-calendar-to-vertical-reels.json` - Watch Notion content calendar -> render 9:16 Reels with `x-ai/grok-imagine-video-1.5-lite` -> update Notion item.
 4. `blueprints/04-webhook-ondemand-video-renderer.json` - Accept any HTTP POST prompt -> render video -> return JSON with `url` and `status`.
-5. `blueprints/05-batch-product-reels-with-spend-cap.json` - **$0 dry-run batch quote (`estimate_only: true`) -> balance/budget filter -> `createBatch` with hard `max_total_cents` spend cap -> `getBatch`**. Renders 1-12 items on pay-as-you-go or up to **100 items per batch** on monthly/annual plans.
-6. `blueprints/06-google-sheets-batch-ugc-ads-with-spend-cap.json` - Read ready product rows from Google Sheets -> aggregate into one batch -> dry-run price for $0 -> render 9:16 UGC product reels with `alibaba/wan-3.0` under a hard spend cap -> poll `getBatch`.
+5. `blueprints/05-batch-product-reels-with-spend-cap.json` - **$0 dry-run batch quote (`estimate_only: true`) -> balance/budget filter -> `Make an API call` (`POST /v1/batches`) with hard `max_total_cents` spend cap -> Webhook Response**. Renders 1-12 items on pay-as-you-go or up to **100 items per batch** on monthly/annual plans.
+6. `blueprints/06-google-sheets-batch-ugc-ads-with-spend-cap.json` - Read ready product rows from Google Sheets -> aggregate into one batch -> dry-run price for $0 -> render 9:16 UGC product reels with `alibaba/wan-3.0` under a hard spend cap under the live approved GenMagic Make app (`POST /v1/batches`).
 
 ## How to Import into Make
 
