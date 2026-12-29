@@ -1,0 +1,248 @@
+{
+  "name": "A finished short of every new blog post with GenMagic",
+  "flow": [
+    {
+      "id": 1,
+      "module": "rss:TriggerNewArticle",
+      "version": 4,
+      "parameters": {
+        "url": "https://example.com/feed",
+        "include": [],
+        "maxResults": 1
+      },
+      "mapper": {},
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "app#genmagic:makeApiCall",
+      "version": 1,
+      "parameters": {},
+      "filter": {
+        "name": "The post has a link",
+        "conditions": [
+          [
+            {
+              "a": "{{1.url}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "url": "/v1/shorts",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "make-{{sha1(1.url)}}"
+          }
+        ],
+        "body": "{\"idea\":\"{{replace(replace(1.url; \"/[\\x5c\\s]+/g\"; \" \"); \"/\\x22/g\"; \"”\")}}\",\"duration\":12,\"resolution\":\"480p\",\"aspect_ratio\":\"9:16\",\"max_cost_cents\":300}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "video_done",
+        "scope": "roundtrip",
+        "value": "no"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRepeater",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "start": "1",
+        "repeats": "20",
+        "step": "1"
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "util:GetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "video_done"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "module": "util:FunctionSleep",
+      "version": 1,
+      "parameters": {},
+      "filter": {
+        "name": "Still rendering",
+        "conditions": [
+          [
+            {
+              "a": "{{5.video_done}}",
+              "b": "yes",
+              "o": "text:notequal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "duration": 30
+      },
+      "metadata": {
+        "designer": {
+          "x": 1500,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 7,
+      "module": "app#genmagic:getVideo",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "id": "{{2.body.id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 1800,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "filter": {
+        "name": "Video completed",
+        "conditions": [
+          [
+            {
+              "a": "{{7.status}}",
+              "b": "completed",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "name": "video_done",
+        "scope": "roundtrip",
+        "value": "yes"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2100,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "module": "http:ActionGetFile",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false
+      },
+      "mapper": {
+        "url": "{{7.url}}",
+        "method": "get",
+        "serializeUrl": false,
+        "shareCookies": false
+      },
+      "onerror": [
+        {
+          "id": 12,
+          "module": "builtin:Ignore",
+          "version": 1,
+          "parameters": {},
+          "mapper": {},
+          "metadata": {
+            "designer": {
+              "x": 2400,
+              "y": 300
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "designer": {
+          "x": 2400,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 11,
+      "module": "google-drive:uploadAFile",
+      "version": 4,
+      "parameters": {},
+      "mapper": {
+        "name": "short-{{formatDate(now; \"YYYY-MM-DD-HHmm\")}}.mp4",
+        "data": "{{10.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 2700,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

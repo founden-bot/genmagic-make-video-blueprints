@@ -25,6 +25,19 @@ The example uses three openings and two shared shots. Each edit is 18 seconds lo
 7. [Product image batches](blueprints/07-batch-product-images-with-spend-cap.json) turn a list of prompts into a price check and capped image order.
 8. [Vertical video batches](blueprints/08-batch-ugc-video-ads-veo-with-spend-cap.json) use a list of prompts for four-second videos with sound.
 
+### Every new blog post as a finished short
+
+[Download the blueprint](https://raw.githubusercontent.com/founden-bot/genmagic-make-video-blueprints/main/blueprints/10-new-blog-post-to-finished-short.json). It watches the RSS feed of a blog. For each new post one request writes a script from the article, narrates it, films the scenes and adds captions and music, and the finished vertical MP4 goes to Google Drive.
+
+1. Import it in a blank scenario, put the address of your feed in the first module and leave its limit at 1.
+2. Choose your GenMagic connection in the two GenMagic modules and your Google Drive folder in the last one.
+3. Right-click the first module, **Choose where to start**, and pick your newest post to try it at once. As it comes it makes about 12 seconds at 480p and never spends more than the `max_cost_cents` in module 2.
+4. For your channel, set `duration` to 30 or more and `resolution` to `720p` in module 2, then switch the schedule on.
+
+On 29 December 2026 it turned one article into a 12-second short in 64 seconds, for $0.36.
+
+[The same from a list of ideas in Google Sheets](https://raw.githubusercontent.com/founden-bot/genmagic-make-video-blueprints/main/blueprints/11-finished-short-every-day-from-google-sheets.json): one idea or one whole script per row, one short per run. What each length costs: [genmagic.co/shorts-api](https://genmagic.co/shorts-api?utm_source=github&utm_medium=make&utm_campaign=blog-post-to-short).
+
 ### One ad, a version for every presenter or product
 
 [Download the blueprint](https://raw.githubusercontent.com/founden-bot/genmagic-make-video-blueprints/main/blueprints/09-one-ad-many-presenters.json). It needs no other app than GenMagic. Give the link to an ad you already have and a list of pictures. Each picture becomes its own version of the ad, with the same shots, room and movement.
