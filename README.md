@@ -25,6 +25,19 @@ The example uses three openings and two shared shots. Each edit is 18 seconds lo
 7. [Product image batches](blueprints/07-batch-product-images-with-spend-cap.json) turn a list of prompts into a price check and capped image order.
 8. [Vertical video batches](blueprints/08-batch-ugc-video-ads-veo-with-spend-cap.json) use a list of prompts for four-second videos with sound.
 
+### One ad, a version for every presenter or product
+
+[Download the blueprint](https://raw.githubusercontent.com/founden-bot/genmagic-make-video-blueprints/main/blueprints/09-one-ad-many-presenters.json). It needs no other app than GenMagic. Give the link to an ad you already have and a list of pictures. Each picture becomes its own version of the ad, with the same shots, room and movement.
+
+1. Import it in a blank scenario and choose your GenMagic connection in the two GenMagic modules.
+2. In the first module, keep one line for the first test: a name, the https link to the picture, and what to replace. Put new spoken words in quotes.
+3. In the second module, set the public link to your ad (MP4, MOV or WebM, 4 to 30 seconds) and `max_cost_cents`, the most **one** version may cost. Ten lines can cost ten times that amount.
+4. Choose **Run once**. **This starts paid work.** The last module shows each version's name, link and cost.
+
+A version of a 6-second ad cost $0.71 in December 2026, and a 10-second one $1.18, at 720p with sound. A picture that cannot be opened, or a version above your limit, is skipped and costs nothing; the reason is in that module's run details. The scenario waits a little over three minutes for the videos. If a version still says `queued` or `processing`, open it later with **Get a video** and its `video_id`: running the scenario again would order it again. Use only videos you have the rights to, and only pictures of adults who agreed to appear in your ad.
+
+The same [without Make](https://genmagic.co/replace-person-in-video?utm_source=github&utm_medium=make&utm_campaign=one-ad-many-presenters), [in n8n](https://github.com/founden-bot/genmagic-n8n-video-workflows/blob/main/setup/presenters.md) or [in Python](https://github.com/founden-bot/genmagic-plugin/tree/main/starters/ad-versions).
+
 ### Set up production
 
 Select your own accounts, sheet columns and folders after import. Add [your GenMagic key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=make&utm_campaign=studio-cuts-make) to the GenMagic connection only. Keep the key out of the blueprint and the webhook payload.
