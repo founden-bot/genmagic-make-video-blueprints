@@ -30,5 +30,5 @@ Official public Zapier app (**v1.0.6** live in the [Zapier App Directory](https:
 
 ## Scaling to 100-Item Batches & Recurring Plans
 
-- **Pay-as-you-go:** 1-12 items per batch, top up from $5, unused credit never expires.
+- **Pay-as-you-go:** 1-12 items per batch, top up from $5, credit is valid for 12 months.
 - **Monthly & Annual Plans:** Unlock **up to 100 items per batch**, +11% to +12% free monthly bonus credit (or **20% upfront 12-month credit with zero monthly expiry** on Annual plans), up to 10 free team seats, and plan-rate bonuses on Auto Top-Up refills. See [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=repo&utm_campaign=make-zapier-workflows).
