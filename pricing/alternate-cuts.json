@@ -1,0 +1,155 @@
+{
+  "name": "Compare video costs for three alternate openings and a shared ending with GenMagic",
+  "flow": [
+    {
+      "id": 1,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "openings",
+        "scope": "roundtrip",
+        "value": "3"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "How many different openings?"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "shared",
+        "scope": "roundtrip",
+        "value": "2"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "How many shots stay the same?"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:MakeRequest",
+      "version": 4,
+      "parameters": {
+        "authenticationType": "noAuth",
+        "tlsType": "",
+        "proxyKeychain": ""
+      },
+      "mapper": {
+        "url": "https://genmagic.co/api/v1/estimate?model=google%2Fveo-3.1-lite&duration=6&resolution=720p&generate_audio=false&count={{parseNumber(1.openings) + parseNumber(2.shared)}}",
+        "method": "get",
+        "parseResponse": true,
+        "stopOnHttpError": true,
+        "allowRedirects": false,
+        "shareCookies": false,
+        "requestCompressedContent": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Price the distinct shots"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "http:MakeRequest",
+      "version": 4,
+      "parameters": {
+        "authenticationType": "noAuth",
+        "tlsType": "",
+        "proxyKeychain": ""
+      },
+      "mapper": {
+        "url": "https://genmagic.co/api/v1/estimate?model=google%2Fveo-3.1-lite&duration=6&resolution=720p&generate_audio=false&count={{parseNumber(1.openings) * (1 + parseNumber(2.shared))}}",
+        "method": "get",
+        "parseResponse": true,
+        "stopOnHttpError": true,
+        "allowRedirects": false,
+        "shareCookies": false,
+        "requestCompressedContent": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Price every position separately"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "quote",
+        "scope": "roundtrip",
+        "value": "{{1.openings}} edits. Reuse shared shots: {{3.data.count}} clips at {{3.data.total_cents}} cents total. Render every slot: {{4.data.count}} clips at {{4.data.total_cents}} cents total. Difference: {{4.data.total_cents - 3.data.total_cents}} cents."
+      },
+      "metadata": {
+        "designer": {
+          "x": 1200,
+          "y": 0,
+          "name": "Compare both quotes in US cents"
+        }
+      },
+      "filter": {
+        "name": "Both prices match the requested shot counts",
+        "conditions": [
+          [
+            {
+              "a": "{{3.data.count}}",
+              "b": "{{parseNumber(1.openings) + parseNumber(2.shared)}}",
+              "o": "number:equal"
+            },
+            {
+              "a": "{{4.data.count}}",
+              "b": "{{parseNumber(1.openings) * (1 + parseNumber(2.shared))}}",
+              "o": "number:equal"
+            },
+            {
+              "a": "{{3.data.total_cents}}",
+              "b": "0",
+              "o": "number:greater"
+            },
+            {
+              "a": "{{4.data.total_cents}}",
+              "b": "0",
+              "o": "number:greater"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}
