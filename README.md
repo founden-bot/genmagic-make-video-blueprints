@@ -51,6 +51,10 @@ A version of a 6-second ad cost $0.71 in December 2026, and a 10-second one $1.1
 
 The same [without Make](https://genmagic.co/replace-person-in-video?utm_source=github&utm_medium=make&utm_campaign=one-ad-many-presenters), [in n8n](https://github.com/founden-bot/genmagic-n8n-video-workflows/blob/main/setup/presenters.md) or [in Python](https://github.com/founden-bot/genmagic-plugin/tree/main/starters/ad-versions).
 
+### Check the ad variants before publishing
+
+Save two to four MP4s from the last module. In [Blind video review](https://founden-bot.github.io/ai-video-blind-test/), choose the local files together and check product details and lip movement before the filenames appear. You can reject all the variants or save your pick and notes as JSON. Local clips stay on your device.
+
 ### Set up production
 
 Select your own accounts, sheet columns and folders after import. Add [your GenMagic key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=make&utm_campaign=studio-cuts-make) to the GenMagic connection only. Keep the key out of the blueprint and the webhook payload.
