@@ -74,3 +74,10 @@ Pay as you go for up to 12 items per batch. A monthly plan allows up to 100. You
 - **[Interactive 43-Model Agency & API Cost Estimator](https://founden-bot.github.io/ai-video-agency-kit/)**: live per-second pricing across Meta Muse Video 2, Seedance 2.6 Flash & Edit, Kling 4.5, Veo 3.1, Wan 3.0, and HappyWan with copyable Batch API payloads.
 - **[1-Click Google Colab Batch Pipeline](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)** & **[StackBlitz Remotion Starter](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)**
 - **Pay-per-result packs ($5 to $1,000, valid 12 months, Holiday +20% bonus through Jan 1) & Studio ($49/mo, $490/yr) / Agency ($149/mo, $1,490/yr) plans**: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github-workflows&utm_medium=readme&utm_campaign=commercial-dec30)
+
+## Live GenMagic Make App Modules (Updated Dec 30, 2026)
+
+The public GenMagic Make app (`https://www.make.com/en/integrations/genmagic`) now ships **15 modules**, including:
+- **Estimate cost (`POST /api/v1/estimate`)**: $0 dry-run quote and balance coverage check before spending credit.
+- **Join video clips (`POST /api/v1/videos/join`)**: $0 MP4 stitching of 2+ clips or a completed batch with optional voiceover/music mixing.
+- **Create a batch (`POST /api/v1/batches`)**: 1 to 12 items pay-as-you-go (up to 100 items on Studio/Team plans) with `estimate_only` and `max_total_cents`.
