@@ -68,3 +68,9 @@ Pay as you go for up to 12 items per batch. A monthly plan allows up to 100. You
 - [Daily shot lists, Shopify product photos and property tours in n8n](https://github.com/founden-bot/genmagic-n8n-video-workflows)
 - [Openings and shared footage in Claude](https://github.com/founden-bot/genmagic-plugin/tree/main/skills/genmagic-video-cuts)
 - [Zapier actions](https://genmagic.co/zapier?utm_source=github&utm_medium=make&utm_campaign=studio-cuts-make)
+
+## Live 43-Model Commercial Cost Estimator & Agency Plans
+
+- **[Interactive 43-Model Agency & API Cost Estimator](https://founden-bot.github.io/ai-video-agency-kit/)**: live per-second pricing across Meta Muse Video 2, Seedance 2.6 Flash & Edit, Kling 4.5, Veo 3.1, Wan 3.0, and HappyWan with copyable Batch API payloads.
+- **[1-Click Google Colab Batch Pipeline](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)** & **[StackBlitz Remotion Starter](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)**
+- **Pay-per-result packs ($5 to $1,000, valid 12 months, Holiday +20% bonus through Jan 1) & Studio ($49/mo, $490/yr) / Agency ($149/mo, $1,490/yr) plans**: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github-workflows&utm_medium=readme&utm_campaign=commercial-dec30)
