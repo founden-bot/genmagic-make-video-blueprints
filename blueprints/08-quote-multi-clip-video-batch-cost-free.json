@@ -1,0 +1,83 @@
+{
+  "flow": [
+    {
+      "id": 1,
+      "mapper": {},
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "maxResults": 1
+      }
+    },
+    {
+      "id": 2,
+      "mapper": {
+        "url": "/v1/estimate",
+        "body": "{\"model\":\"{{ifempty(1.model; meta/muse-video-2)}}\",\"count\":{{ifempty(1.count; 10)}},\"duration\":{{ifempty(1.duration; 5)}},\"resolution\":\"{{ifempty(1.resolution; 720p)}}\",\"generate_audio\":true,\"max_cost_cents\":{{ifempty(1.max_cost_cents; 500)}}}",
+        "method": "POST",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "module": "app#genmagic:makeApiCall",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "parameters": {}
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "body": "{\"model\":\"{{2.body.model}}\",\"count\":{{2.body.count}},\"per_call_usd\":{{2.body.per_call_usd}},\"total_usd\":{{2.body.total_usd}},\"within_max_cost\":{{2.body.within_max_cost}}}",
+        "status": "200",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "parameters": {}
+    }
+  ],
+  "name": "Quote multi-clip AI video batch costs at $0 with GenMagic",
+  "metadata": {
+    "instant": true,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  }
+}
