@@ -1,0 +1,6 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "GenMagic Make.com AI Video & Batch Blueprints",
+  "description": "Importable Make.com scenario blueprints for multi-clip AI video ads, e-commerce product reels, and 100-item spend-capped batches on GenMagic API.",
+  "folders": ["."]
+}
